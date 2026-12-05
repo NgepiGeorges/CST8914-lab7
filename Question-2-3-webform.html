@@ -28,26 +28,36 @@
     <body>
         <h1>Feedback form</h1>
     <form>
+        <!-- Add (required) text, required attribute, and unique id for name field -->
         <div class="control">
-          <label>Full name <span class="required">*</span></label><input id="name" name="name" type="text" />
+          <label for="name">Full name <span class="required">* (required)</span></label>
+          <input id="name" name="name" type="text" required />
         </div>
+        <!-- Link label to biography textarea and connect hint span with aria-describedby -->
         <div class="control">
-          <label>Biography</label><textarea id="biography" name="biography" type="text"></textarea>
-          <span>Include examples on your skills in JavaScript.</span>
+          <label for="biography">Biography</label>
+          <textarea id="biography" name="biography" aria-describedby="biography-hint"></textarea>
+          <span id="biography-hint">Include examples on your skills in JavaScript.</span>
         </div>
         
-          <div>Gender</div>
+          <!-- Group gender radio buttons in fieldset with legend and link labels via for attribute -->
+        <fieldset>
+          <legend>Gender</legend>
           <div class="control">
-            <input id="gender_male" name="gender" type="radio" value="male" /><label>Male</label>
+            <input id="gender_male" name="gender" type="radio" value="male" />
+            <label for="gender_male">Male</label>
           </div>
           <div class="control">
-            <input id="gender_female" name="gender" type="radio" value="female" /><label>Female</label>
+            <input id="gender_female" name="gender" type="radio" value="female" />
+            <label for="gender_female">Female</label>
           </div>
-        
+        </fieldset>
+        <!-- Link checkbox label with for attribute and input id -->
         <div class="control">
-          <input id="accept_agbs" name="accept_agbs" type="checkbox" value="1" /><label>I accept the terms and conditions</label>
+          <input id="accept_agbs" name="accept_agbs" type="checkbox" value="1" />
+          <label for="accept_agbs">I accept the terms and conditions</label>
         </div>
-        <div class="control">
+          <div class="control">
           <input name="validate" type="hidden" value="1" /><input type="submit" value="Register" />
         </div>
       </form>
@@ -81,7 +91,8 @@
       
             $referencedElement = null;
             $elementToDescribe = null;
-            $errorContainer = $('fieldset.errors ul');
+            // Move focus to the errors fieldset so keyboard and screen reader users land on the error summary
+            $('fieldset.errors').attr('tabindex', '-1').focus();
       
             if ($input.is(':radio')) {
               $fieldset = $input.closest('fieldset');
@@ -92,7 +103,8 @@
               $referencedElement = $input;
             }
       // R.G. hint: fix next line ;)
-            $error = $('<a>' + message + '</a>');
+            // Added href="#" so error links are keyboard-focusable links
+            $error = $('<a href="#" class="error" id="' + input + '_description">' + message + '</a>');
             $error.click(function (e) {
               // If we rely on the link's href pointing to the input's ID, it doesn't trigger forms mode in screen readers
               $referencedElement.focus();
